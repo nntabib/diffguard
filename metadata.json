@@ -1,0 +1,6 @@
+{
+  "name": "DiffGuard",
+  "description": "Catch risky PRs, leaked secrets, and incompatible PC or Linux/Windows upgrades before students, clubs, and campus labs merge code or buy parts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
