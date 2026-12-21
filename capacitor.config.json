@@ -1,0 +1,14 @@
+{
+  "appId": "com.cosmohacks.diffguard",
+  "appName": "DiffGuard",
+  "webDir": "dist",
+  "server": {
+    "url": "https://ais-pre-sbhlixc3calzuyf3snmril-719302806088.asia-east1.run.app",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#090C12"
+  }
+}

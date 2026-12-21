@@ -1,0 +1,115 @@
+name: Build Windows Setup.exe & Android APK
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag name (e.g. v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build DiffGuard-Setup.exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install build tooling
+        run: |
+          npm install --no-audit --no-fund
+          npm install --no-save electron electron-builder
+
+      - name: Build DiffGuard-Setup.exe (NSIS with TERMS.md license prompt)
+        run: |
+          npx electron-builder --win nsis --config electron-builder.yml -c.extraMetadata.main=electron/main.cjs -c.extraMetadata.name=diffguard -c.extraMetadata.description="DiffGuard Code & PC Risk Guard"
+
+      - name: Upload Windows installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiffGuard-Windows
+          path: release/DiffGuard-Setup.exe
+
+  build-android:
+    name: Build DiffGuard.apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Install dependencies & build web assets
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+
+      - name: Initialize Android project via Capacitor
+        run: |
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android
+          npx cap sync android
+
+      - name: Copy Terms & Conditions into Android assets
+        run: |
+          mkdir -p android/app/src/main/assets
+          cp TERMS.md android/app/src/main/assets/TERMS.md
+
+      - name: Build Android APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../DiffGuard.apk
+
+      - name: Upload Android APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DiffGuard-Android
+          path: DiffGuard.apk
+
+  publish-release:
+    name: Publish GitHub Release
+    needs: [build-windows, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Windows installer
+        uses: actions/download-artifact@v4
+        with:
+          name: DiffGuard-Windows
+          path: dist-release
+
+      - name: Download Android APK
+        uses: actions/download-artifact@v4
+        with:
+          name: DiffGuard-Android
+          path: dist-release
+
+      - name: Attach TERMS.md & create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.inputs.release_tag || github.ref_name }}"
+          cp TERMS.md dist-release/TERMS.md
+          gh release create "$TAG" dist-release/DiffGuard-Setup.exe dist-release/DiffGuard.apk dist-release/TERMS.md \
+            --title "DiffGuard $TAG" \
+            --notes-file TERMS.md \
+            --latest || gh release upload "$TAG" dist-release/DiffGuard-Setup.exe dist-release/DiffGuard.apk dist-release/TERMS.md --clobber

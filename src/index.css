@@ -270,3 +270,234 @@
   animation: rating-ring-in 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* =====================================================================
+   Light Mode Theme (strictly scoped to html.light; dark mode untouched)
+   ===================================================================== */
+html.light {
+  color-scheme: light;
+  background-color: #F5F7FB;
+  color: #0F172A;
+}
+
+html.light body {
+  background-color: #F5F7FB;
+  color: #0F172A;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.22);
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.36);
+}
+
+html.light select option {
+  background-color: #FFFFFF;
+  color: #0F172A;
+}
+
+/* Page & surface backgrounds */
+html.light .bg-\[\#090C12\] {
+  background-color: #F5F7FB !important;
+}
+
+html.light .bg-\[\#0F141D\],
+html.light .bg-\[\#0D131C\],
+html.light .bg-\[\#0D121B\],
+html.light .bg-\[\#111827\] {
+  background-color: #FFFFFF !important;
+}
+
+html.light .bg-\[\#0B0F17\],
+html.light .bg-\[\#0C1018\] {
+  background-color: #F8FAFC !important;
+}
+
+html.light .bg-\[\#0B0F17\]\/95,
+html.light .bg-\[\#0B0F17\]\/92 {
+  background-color: rgba(255, 255, 255, 0.94) !important;
+}
+
+html.light .bg-\[\#121823\],
+html.light .bg-\[\#141B26\] {
+  background-color: #EEF2F7 !important;
+}
+
+html.light .bg-\[\#1A2332\],
+html.light .hover\:bg-\[\#1A2332\]:hover {
+  background-color: #E2E8F0 !important;
+}
+
+html.light .bg-\[\#243044\],
+html.light .hover\:bg-\[\#243044\]:hover {
+  background-color: #CBD5E1 !important;
+}
+
+/* Subtle dark cards inside white containers get clean elevation */
+html.light input.bg-\[\#090C12\],
+html.light textarea.bg-\[\#090C12\],
+html.light select.bg-\[\#090C12\] {
+  background-color: #FFFFFF !important;
+}
+
+/* Translucent white overlays become gentle slate tints (exact selectors) */
+html.light .bg-white\/\[0\.03\],
+html.light .bg-white\/\[0\.04\] {
+  background-color: rgba(15, 23, 42, 0.03) !important;
+}
+html.light .bg-white\/5,
+html.light .bg-white\/\[0\.05\] {
+  background-color: rgba(15, 23, 42, 0.045) !important;
+}
+html.light .bg-white\/\[0\.06\] {
+  background-color: rgba(15, 23, 42, 0.055) !important;
+}
+html.light .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.08) !important;
+}
+html.light .bg-white\/15 {
+  background-color: rgba(15, 23, 42, 0.14) !important;
+}
+html.light .hover\:bg-white\/5:hover,
+html.light .hover\:bg-white\/10:hover,
+html.light .hover\:bg-white\/\[0\.025\]:hover,
+html.light .hover\:bg-white\/\[0\.03\]:hover,
+html.light .hover\:bg-white\/\[0\.06\]:hover {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+/* Hairline borders, dividers & rings (exact selectors) */
+html.light .border-white\/\[0\.03\],
+html.light .border-white\/\[0\.06\],
+html.light .border-white\/\[0\.07\],
+html.light .border-white\/\[0\.08\],
+html.light .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+html.light .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.12) !important;
+}
+html.light .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+html.light .hover\:border-white\/20:hover {
+  border-color: rgba(15, 23, 42, 0.28) !important;
+}
+html.light .divide-white\/\[0\.06\] > :not(:first-child),
+html.light .divide-white\/\[0\.07\] > :not(:first-child),
+html.light .divide-white\/\[0\.08\] > :not(:first-child),
+html.light .divide-white\/10 > :not(:first-child) {
+  border-color: rgba(15, 23, 42, 0.09) !important;
+}
+html.light .ring-white\/10 {
+  --tw-ring-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+/* Typography polarity flip */
+html.light .text-white,
+html.light .hover\:text-white:hover,
+html.light .text-\[\#E6ECF5\],
+html.light .text-slate-100 {
+  color: #0F172A !important;
+}
+
+html.light .text-slate-200,
+html.light .hover\:text-slate-200:hover {
+  color: #1E293B !important;
+}
+
+html.light .text-slate-300,
+html.light .text-\[\#CBD5E1\] {
+  color: #334155 !important;
+}
+
+html.light .text-slate-400 {
+  color: #475569 !important;
+}
+
+html.light .text-slate-500 {
+  color: #64748B !important;
+}
+
+html.light .text-slate-600 {
+  color: #94A3B8 !important;
+}
+
+html.light .placeholder\:text-slate-600::placeholder,
+html.light .placeholder\:text-slate-500::placeholder {
+  color: #94A3B8 !important;
+}
+
+/* Keep solid primary button text crisp dark-on-bright */
+html.light .text-\[\#090C12\] {
+  color: #090C12 !important;
+}
+
+/* Accessible deepened semantic text colors for light surfaces */
+html.light .text-\[\#38BDF8\] {
+  color: #0369A1 !important;
+}
+html.light .text-\[\#7DD3FC\],
+html.light .hover\:text-\[\#7DD3FC\]:hover {
+  color: #0284C7 !important;
+}
+html.light .text-\[\#34D399\] {
+  color: #047857 !important;
+}
+html.light .text-\[\#6EE7B7\] {
+  color: #059669 !important;
+}
+html.light .text-\[\#A7F3D0\],
+html.light .text-\[\#D1FAE5\] {
+  color: #065F46 !important;
+}
+html.light .text-\[\#FBBF24\] {
+  color: #B45309 !important;
+}
+html.light .text-\[\#FB923C\] {
+  color: #C2410C !important;
+}
+html.light .text-\[\#F87171\] {
+  color: #DC2626 !important;
+}
+html.light .text-\[\#FCA5A5\] {
+  color: #B91C1C !important;
+}
+html.light .text-\[\#FECACA\] {
+  color: #991B1B !important;
+}
+
+/* Slightly richer semantic tints for light backgrounds */
+html.light .bg-\[\#38BDF8\]\/10,
+html.light .bg-\[\#38BDF8\]\/15 {
+  background-color: rgba(2, 132, 199, 0.10) !important;
+}
+html.light .bg-\[\#34D399\]\/\[0\.05\],
+html.light .bg-\[\#34D399\]\/\[0\.06\],
+html.light .bg-\[\#34D399\]\/\[0\.08\],
+html.light .bg-\[\#34D399\]\/\[0\.10\],
+html.light .bg-\[\#34D399\]\/10 {
+  background-color: rgba(5, 150, 105, 0.09) !important;
+}
+html.light .bg-\[\#FBBF24\]\/\[0\.07\],
+html.light .bg-\[\#FBBF24\]\/\[0\.08\],
+html.light .bg-\[\#FBBF24\]\/\[0\.10\],
+html.light .bg-\[\#FBBF24\]\/10 {
+  background-color: rgba(217, 119, 6, 0.10) !important;
+}
+html.light .bg-\[\#F87171\]\/\[0\.07\],
+html.light .bg-\[\#F87171\]\/\[0\.08\],
+html.light .bg-\[\#F87171\]\/\[0\.10\],
+html.light .bg-\[\#F87171\]\/\[0\.12\],
+html.light .bg-\[\#F87171\]\/10 {
+  background-color: rgba(220, 38, 38, 0.08) !important;
+}
+
+/* Soft elevation for light cards & dropdowns */
+html.light .shadow-xl,
+html.light .shadow-2xl {
+  box-shadow: 0 10px 28px -8px rgba(15, 23, 42, 0.14), 0 2px 6px -1px rgba(15, 23, 42, 0.06) !important;
+}
+
+

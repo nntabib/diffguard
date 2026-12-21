@@ -13,9 +13,11 @@ import {
   GitBranch,
   History,
   Monitor,
+  Moon,
   Plus,
   ScanSearch,
   ShieldAlert,
+  Sun,
   Zap,
 } from 'lucide-react';
 import {AnalyzeForm} from './components/AnalyzeForm';
@@ -28,6 +30,7 @@ import {HistoryView} from './components/HistoryView';
 import {MissingTestsPanel} from './components/MissingTestsPanel';
 import {MobileBottomSheet} from './components/MobileBottomSheet';
 import {SEVERITY_META, VERDICT_META} from './components/severity';
+import {TermsModal} from './components/TermsModal';
 import {TutorialOverlay} from './components/TutorialOverlay';
 import {type PullRequestAnalysis} from './types/diffguard';
 import {
@@ -41,6 +44,26 @@ type AppTab = 'review' | 'findings' | 'tests' | 'code' | 'hardware' | 'analyze' 
 
 const STORAGE_KEY = 'diffguard_analyses_v2';
 const TUTORIAL_KEY = 'diffguard_tutorial_done_v1';
+const THEME_KEY = 'diffguard_theme_v1';
+const TERMS_KEY = 'diffguard_terms_accepted_v1';
+
+function loadTermsAccepted(): boolean {
+  try {
+    return window.localStorage.getItem(TERMS_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+type ThemeMode = 'dark' | 'light';
+
+function loadInitialTheme(): ThemeMode {
+  try {
+    return window.localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark';
+  } catch {
+    return 'dark';
+  }
+}
 
 function loadInitialPrs(): PullRequestAnalysis[] {
   try {
@@ -74,6 +97,44 @@ export default function App() {
     'core' | 'power' | 'system' | 'report' | 'prices'
   >('core');
   const [toast, setToast] = useState<string | null>(null);
+  const [theme, setTheme] = useState<ThemeMode>(loadInitialTheme);
+  const [termsOpen, setTermsOpen] = useState(false);
+  const [termsAccepted, setTermsAccepted] = useState<boolean>(loadTermsAccepted);
+
+  const handleAcceptTerms = () => {
+    setTermsAccepted(true);
+    setTermsOpen(false);
+    try {
+      window.localStorage.setItem(TERMS_KEY, 'true');
+    } catch {
+      // ignore storage failures
+    }
+    showToast('Terms & Conditions accepted');
+  };
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.remove('dark');
+      root.classList.add('light');
+    } else {
+      root.classList.remove('light');
+      root.classList.add('dark');
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute('content', theme === 'light' ? '#F5F7FB' : '#090C12');
+    }
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // ignore storage failures
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   useEffect(() => {
     try {
@@ -265,6 +326,8 @@ export default function App() {
       <TutorialOverlay
         onFinish={() => completeTutorial(false)}
         onSkip={() => completeTutorial(true)}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
     );
   }
@@ -326,14 +389,25 @@ export default function App() {
           })}
         </nav>
 
-        <button
-          type="button"
-          onClick={() => setActiveTab('analyze')}
-          className="btn-press min-h-[38px] inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#090C12] text-xs font-semibold whitespace-nowrap shrink-0"
-        >
-          <Plus className="h-4 w-4" />
-          New PR check
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+            className="btn-press min-h-[38px] min-w-[38px] inline-flex items-center justify-center rounded-lg border border-white/10 bg-[#0F141D] hover:bg-[#1A2332] text-slate-300 hover:text-white transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTab('analyze')}
+            className="btn-press min-h-[38px] inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#38BDF8] hover:bg-[#7DD3FC] text-[#090C12] text-xs font-semibold whitespace-nowrap shrink-0"
+          >
+            <Plus className="h-4 w-4" />
+            New PR check
+          </button>
+        </div>
       </header>
 
       {/* Mobile Compact Sticky Top Bar (48px) */}
@@ -374,9 +448,17 @@ export default function App() {
           </button>
           <button
             type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+            className="min-h-[44px] min-w-[40px] flex items-center justify-center rounded-xl text-slate-300 hover:text-white transition-colors"
+          >
+            {theme === 'dark' ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
+          </button>
+          <button
+            type="button"
             onClick={() => setActiveTab('history')}
             aria-label="Open review history"
-            className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded-xl transition-colors ${
+            className={`min-h-[44px] min-w-[40px] flex items-center justify-center rounded-xl transition-colors ${
               activeTab === 'history' ? 'text-[#38BDF8]' : 'text-slate-300 hover:text-white'
             }`}
           >
@@ -755,6 +837,38 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {/* Compact Footer with Terms & Conditions */}
+      <footer className="hidden lg:flex items-center justify-between gap-4 px-8 py-3 border-t border-white/10 bg-[#0B0F17] text-[11px] text-slate-500">
+        <span>DiffGuard · Cosmo Hacks 2026</span>
+        <button
+          type="button"
+          onClick={() => setTermsOpen(true)}
+          className="inline-flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+        >
+          {termsAccepted && <Check className="h-3 w-3 text-[#34D399]" />}
+          Terms &amp; Conditions (Web, .exe &amp; .apk)
+        </button>
+      </footer>
+
+      {/* Mobile Terms link placed neatly above fixed bottom bar */}
+      <div className="lg:hidden pb-20 -mt-16 px-4 text-center">
+        <button
+          type="button"
+          onClick={() => setTermsOpen(true)}
+          className="inline-flex items-center gap-1.5 text-[11px] text-slate-400 hover:text-white transition-colors py-2"
+        >
+          {termsAccepted && <Check className="h-3 w-3 text-[#34D399]" />}
+          Terms &amp; Conditions
+        </button>
+      </div>
+
+      <TermsModal
+        open={termsOpen}
+        accepted={termsAccepted}
+        onClose={() => setTermsOpen(false)}
+        onAccept={handleAcceptTerms}
+      />
 
       {/* Mobile Bottom Tab Bar (64px height) — context-aware for PC Guard */}
       {activeTab === 'hardware' ? (

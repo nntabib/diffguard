@@ -10,6 +10,20 @@
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#090C12" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('diffguard_theme_v1');
+          var root = document.documentElement;
+          if (saved === 'light') {
+            root.classList.remove('dark');
+            root.classList.add('light');
+            var m = document.querySelector('meta[name="theme-color"]');
+            if (m) m.setAttribute('content', '#F5F7FB');
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/jpeg" href="/assets/aistudio/Gemini_Generated_Image_520170f820644c32_41c5751e.jpeg" />
     <link rel="apple-touch-icon" href="/assets/aistudio/Gemini_Generated_Image_520170f820644c32_41c5751e.jpeg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

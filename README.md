@@ -78,6 +78,20 @@ npm run build
 
 ---
 
+## Windows (`Setup.exe`), Android (`.apk`) & Terms & Conditions
+
+This repository includes an automated GitHub Actions pipeline (`.github/workflows/release-builds.yml`) that builds real installers and attaches them to a GitHub Release alongside [`TERMS.md`](./TERMS.md):
+
+- **Windows (`DiffGuard-Setup.exe`):** Packaged with Electron + NSIS (`electron/main.cjs`, `electron-builder.yml`). Uses a guided installer (`oneClick: false`) that displays `TERMS.md` and requires users to click **I Agree** before installing.
+- **Android (`DiffGuard.apk`):** Packaged with Capacitor (`capacitor.config.json`) with `TERMS.md` bundled inside the app assets.
+- **How to generate the `.exe` and `.apk` on GitHub:**
+  1. Push this project to GitHub.
+  2. Open **Actions → Build Windows Setup.exe & Android APK → Run workflow** (or push a tag like `git tag v1.0.0 && git push origin v1.0.0`).
+  3. Download `DiffGuard-Setup.exe`, `DiffGuard.apk`, and `TERMS.md` from your repository's **Releases** page.
+- **Security Note:** Both installers connect over HTTPS to the hosted DiffGuard backend so your server-side `GEMINI_API_KEY` is never embedded inside the `.exe` or `.apk`.
+
+---
+
 ## AI Disclosure & Credits
 
 - **AI Assistance Disclosure:** DiffGuard uses server-side Gemini API calls (`@google/genai`) to analyze pasted code/diffs, generate suggested fixes and ratings, evaluate the 11 hardware/OS compatibility categories, and perform grounded web searches for component pricing. AI-generated risk scores, fixes, driver notes, and price estimates are **advisory only**—they are not a substitute for manufacturer spec sheets, physical case measurements, official distro/kernel docs, or human code review. Always verify critical clearances, power requirements, and code changes before buying parts or merging to production.

@@ -9,7 +9,9 @@ import {
   FlaskConical,
   GitBranch,
   KeyRound,
+  Moon,
   ShieldCheck,
+  Sun,
 } from 'lucide-react';
 import {TUTORIAL_STEPS} from '../data/tutorialData';
 import {BrandMark} from './BrandMark';
@@ -17,9 +19,16 @@ import {BrandMark} from './BrandMark';
 interface TutorialOverlayProps {
   onFinish: () => void;
   onSkip: () => void;
+  theme?: 'dark' | 'light';
+  onToggleTheme?: () => void;
 }
 
-export function TutorialOverlay({onFinish, onSkip}: TutorialOverlayProps) {
+export function TutorialOverlay({
+  onFinish,
+  onSkip,
+  theme = 'dark',
+  onToggleTheme,
+}: TutorialOverlayProps) {
   const [stepIndex, setStepIndex] = useState(0);
   const [previewFixByStep, setPreviewFixByStep] = useState<Record<string, boolean>>({});
 
@@ -74,13 +83,26 @@ export function TutorialOverlay({onFinish, onSkip}: TutorialOverlayProps) {
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={onSkip}
-          className="min-h-[40px] px-4 rounded-lg border border-white/10 bg-[#0F141D] hover:bg-[#1A2332] text-xs font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0"
-        >
-          Skip tutorial
-        </button>
+        <div className="flex items-center gap-2 shrink-0">
+          {onToggleTheme && (
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+              className="btn-press min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded-lg border border-white/10 bg-[#0F141D] hover:bg-[#1A2332] text-slate-300 hover:text-white transition-colors"
+            >
+              {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onSkip}
+            className="min-h-[40px] px-4 rounded-lg border border-white/10 bg-[#0F141D] hover:bg-[#1A2332] text-xs font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0"
+          >
+            Skip tutorial
+          </button>
+        </div>
       </header>
 
       {/* Main Tutorial Content */}

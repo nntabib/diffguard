@@ -1,0 +1,28 @@
+appId: com.cosmohacks.diffguard
+productName: DiffGuard
+copyright: Copyright © 2026 DiffGuard (Cosmo Hacks 2026)
+
+directories:
+  output: release
+
+files:
+  - electron/main.cjs
+  - TERMS.md
+  - package.json
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: DiffGuard-Setup.${ext}
+
+nsis:
+  # Non-one-click installer displays TERMS.md and requires the user to accept before installing
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  license: TERMS.md
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: DiffGuard
