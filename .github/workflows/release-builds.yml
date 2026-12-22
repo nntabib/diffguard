@@ -30,9 +30,8 @@ jobs:
           npm install --no-audit --no-fund --legacy-peer-deps
           npm install --no-save --legacy-peer-deps electron electron-builder
 
-      - name: Build DiffGuard-Setup.exe (NSIS with TERMS.md license prompt)
-        run: |
-          npx electron-builder --win nsis --config electron-builder.yml --publish never
+      - name: Build DiffGuard-Setup.exe (NSIS with TERMS.txt license prompt)
+        run: npx electron-builder --win nsis --config electron-builder.yml --publish never
 
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
