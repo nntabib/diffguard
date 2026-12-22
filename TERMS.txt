@@ -7,13 +7,15 @@ By installing, opening, or using the DiffGuard web app, Windows installer
 to the following Terms & Conditions. If you do not agree, do not install
 or use this software.
 
-1. ADVISORY PURPOSE ONLY
+1. ADVISORY PURPOSE ONLY - DIFFGUARD CAN GIVE WRONG ANSWERS
 DiffGuard provides automated code-diff risk checks, snippet ratings/fixes,
 11-point PC & Linux/Windows compatibility reports, and beta retail price
-estimates. All risk scores, verdicts, code fixes, driver notes, and price
-ranges are informational and advisory only. Always verify manufacturer spec
-sheets, physical clearances, power requirements, driver docs, and human
-code reviews before buying hardware, updating lab machines, or merging code.
+estimates. DiffGuard can make mistakes and give wrong, incomplete, or
+outdated answers (including missed bugs, false warnings, broken fixes,
+incorrect hardware/OS advice, or inaccurate prices). All outputs are
+informational and advisory only. Always verify manufacturer spec sheets,
+physical clearances, power requirements, driver docs, and human code reviews
+before buying hardware, updating lab machines, or merging code.
 
 2. ACCEPTABLE USE
 Do not paste private credentials or confidential data without permission,

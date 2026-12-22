@@ -9,8 +9,8 @@ interface TermsModalProps {
 
 const TERMS_SECTIONS: Array<{title: string; body: string}> = [
   {
-    title: '1. Advisory Purpose Only',
-    body: 'DiffGuard provides automated code-diff risk checks, snippet ratings and fixes, 11-point PC & Linux/Windows compatibility reports, and beta retail price estimates. Always verify manufacturer spec sheets, physical clearances, power requirements, driver docs, and human code reviews before buying hardware, updating lab machines, or merging code.',
+    title: '1. Advisory Purpose Only — DiffGuard Can Give Wrong Answers',
+    body: 'DiffGuard provides automated code-diff risk checks, snippet ratings and fixes, 11-point PC & Linux/Windows compatibility reports, and beta retail price estimates. DiffGuard can make mistakes and give wrong, incomplete, or outdated answers—including missed bugs, false warnings, broken fixes, incorrect hardware/OS advice, or inaccurate prices. Always verify manufacturer spec sheets, physical clearances, power requirements, driver docs, and human code reviews before buying hardware, updating lab machines, or merging code.',
   },
   {
     title: '2. Acceptable Use',

@@ -7,8 +7,9 @@ By installing, opening, or using the **DiffGuard** web app, Windows installer (`
 
 ---
 
-## 1. Advisory Purpose Only
+## 1. Advisory Purpose Only — DiffGuard Can Give Wrong Answers
 - DiffGuard provides automated **code-diff risk checks, snippet ratings/fixes, 11-point PC & Linux/Windows compatibility reports, and beta retail price estimates**.
+- **DiffGuard can make mistakes and give wrong, incomplete, or outdated answers.** Automated analysis may miss real bugs or security vulnerabilities, flag safe code as risky, suggest broken fixes, misread hardware specs or OS driver compatibility, or report inaccurate prices.
 - All risk scores, verdicts (`SAFE`, `BOTTLENECK`, `WARNING`, `CRITICAL (Do Not Install)`), code fixes, driver notes, and price ranges are **informational and advisory only**.
 - **Always verify** manufacturer spec sheets, physical case/cooler clearances, power supply requirements, Linux/Windows driver documentation, and human code reviews before purchasing hardware, updating lab machines, or merging code into production.
 
