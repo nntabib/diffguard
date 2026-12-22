@@ -27,8 +27,8 @@ jobs:
 
       - name: Install build tooling
         run: |
-          npm install --no-audit --no-fund
-          npm install --no-save electron electron-builder
+          npm install --no-audit --no-fund --legacy-peer-deps
+          npm install --no-save --legacy-peer-deps electron electron-builder
 
       - name: Build DiffGuard-Setup.exe (NSIS with TERMS.md license prompt)
         run: |
@@ -53,16 +53,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Install dependencies & build web assets
         run: |
-          npm install --no-audit --no-fund
+          npm install --no-audit --no-fund --legacy-peer-deps
           npm run build
 
       - name: Initialize Android project via Capacitor
         run: |
-          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npm install --no-save --legacy-peer-deps @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
           npx cap add android
           npx cap sync android
 
