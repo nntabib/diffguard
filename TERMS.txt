@@ -1,0 +1,46 @@
+DIFFGUARD - TERMS & CONDITIONS
+Last Updated: December 2026
+Project: DiffGuard (Cosmo Hacks 2026 - "Tech for Student & Community Life")
+
+By installing, opening, or using the DiffGuard web app, Windows installer
+(DiffGuard-Setup.exe), or Android application (DiffGuard.apk), you agree
+to the following Terms & Conditions. If you do not agree, do not install
+or use this software.
+
+1. ADVISORY PURPOSE ONLY
+DiffGuard provides automated code-diff risk checks, snippet ratings/fixes,
+11-point PC & Linux/Windows compatibility reports, and beta retail price
+estimates. All risk scores, verdicts, code fixes, driver notes, and price
+ranges are informational and advisory only. Always verify manufacturer spec
+sheets, physical clearances, power requirements, driver docs, and human
+code reviews before buying hardware, updating lab machines, or merging code.
+
+2. ACCEPTABLE USE
+Do not paste private credentials or confidential data without permission,
+attempt to bypass GitHub ownership verification, or abuse rate-limited API
+endpoints. Do not present advisory outputs as certified engineering,
+security, or electrical safety guarantees.
+
+3. WINDOWS (.EXE) & ANDROID (.APK) DISTRIBUTION
+- Windows (DiffGuard-Setup.exe): Built via GitHub Actions with Electron/NSIS.
+  Unsigned hackathon releases may show a Windows SmartScreen notice. Only
+  download installers from the official GitHub Releases page.
+- Android (DiffGuard.apk): Built via GitHub Actions with Capacitor. Only
+  install APKs from the official GitHub Releases page.
+- Installing either package requires accepting these Terms & Conditions.
+
+4. PRIVACY & LOCAL STORAGE
+History, theme preference, tutorial completion, and Terms acceptance are
+stored locally on your device. Submitted inputs are sent over HTTPS solely
+to generate requested analyses. API keys remain strictly server-side and
+are never bundled inside .exe or .apk builds.
+
+5. NO WARRANTY & LIMITATION OF LIABILITY
+DiffGuard is provided "AS IS" without warranties of any kind. The authors
+and contributors are not liable for hardware damage, data loss, overheating,
+failed builds, security incidents, or inaccurate retail pricing resulting
+from reliance on DiffGuard outputs.
+
+6. UPDATES & CHANGES
+These Terms & Conditions may be updated as DiffGuard evolves. Continued use
+after updates constitutes acceptance of the revised Terms.

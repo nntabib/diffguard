@@ -32,7 +32,7 @@ jobs:
 
       - name: Build DiffGuard-Setup.exe (NSIS with TERMS.md license prompt)
         run: |
-          npx electron-builder --win nsis --config electron-builder.yml -c.extraMetadata.main=electron/main.cjs -c.extraMetadata.name=diffguard -c.extraMetadata.description="DiffGuard Code & PC Risk Guard"
+          npx electron-builder --win nsis --config electron-builder.yml --publish never
 
       - name: Upload Windows installer artifact
         uses: actions/upload-artifact@v4
