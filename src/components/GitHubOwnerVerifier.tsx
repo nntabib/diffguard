@@ -2,10 +2,13 @@ import {useState} from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Download,
   ExternalLink,
   GitBranch,
+  HelpCircle,
   Loader2,
   ShieldCheck,
   X,
@@ -43,6 +46,8 @@ export function GitHubOwnerVerifier({
   const [fetchingPr, setFetchingPr] = useState(false);
   const [prNumber, setPrNumber] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [proofTab, setProofTab] = useState<'description' | 'file' | 'readme'>('description');
 
   const handleRequestChallenge = async () => {
     const trimmed = repoUrl.trim();
@@ -169,17 +174,128 @@ export function GitHubOwnerVerifier({
           </p>
         </div>
 
-        {(verifiedRepo || repoUrl.trim()) && (
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={handleReset}
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-white transition-colors whitespace-nowrap"
+            onClick={() => setGuideOpen((prev) => !prev)}
+            aria-expanded={guideOpen}
+            className="inline-flex items-center gap-1 text-xs font-medium text-[#38BDF8] hover:text-[#7DD3FC] transition-colors whitespace-nowrap"
           >
-            <X className="h-3.5 w-3.5" />
-            Clear
+            <HelpCircle className="h-3.5 w-3.5 shrink-0" />
+            <span>How to verify</span>
+            {guideOpen ? (
+              <ChevronUp className="h-3.5 w-3.5 shrink-0" />
+            ) : (
+              <ChevronDown className="h-3.5 w-3.5 shrink-0" />
+            )}
           </button>
-        )}
+
+          {(verifiedRepo || repoUrl.trim()) && (
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-white transition-colors whitespace-nowrap"
+            >
+              <X className="h-3.5 w-3.5" />
+              Clear
+            </button>
+          )}
+        </div>
       </div>
+
+      {/* Collapsible Step-by-Step Ownership Tutorial */}
+      {guideOpen && (
+        <div className="animate-card-reveal rounded-xl border border-[#38BDF8]/25 bg-[#090C12] p-3.5 space-y-3 text-xs">
+          <div className="font-semibold text-white">
+            How to confirm you are the GitHub project owner
+          </div>
+
+          <ol className="space-y-2 text-slate-300 leading-relaxed list-decimal list-inside">
+            <li>
+              Paste your <span className="font-semibold text-white">public</span> repository URL
+              (for example <span className="font-mono text-[#7DD3FC]">https://github.com/you/repo</span>)
+              and click <span className="font-semibold text-white">Verify owner</span>.
+            </li>
+            <li>
+              Click <span className="font-semibold text-white">Copy token</span> to copy the
+              one-time verification code DiffGuard generates for you.
+            </li>
+            <li>
+              Add that token to GitHub using <span className="font-semibold text-white">one</span>{' '}
+              of the 3 methods below:
+            </li>
+          </ol>
+
+          {/* 3 Proof Method Tabs */}
+          <div className="space-y-2">
+            <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Ownership proof methods">
+              {(
+                [
+                  {id: 'description', label: 'About / Description (Fastest)'},
+                  {id: 'file', label: '.diffguard-verify file'},
+                  {id: 'readme', label: 'README.md'},
+                ] as const
+              ).map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={proofTab === tab.id}
+                  onClick={() => setProofTab(tab.id)}
+                  className={`btn-press px-2.5 py-1 rounded-md text-[11px] font-medium border transition-colors ${
+                    proofTab === tab.id
+                      ? 'bg-[#38BDF8]/15 border-[#38BDF8]/50 text-[#7DD3FC]'
+                      : 'bg-[#0F141D] border-white/10 text-slate-400 hover:text-slate-200'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="rounded-lg border border-white/10 bg-[#0F141D] p-3 text-[11.5px] leading-relaxed text-slate-300">
+              {proofTab === 'description' ? (
+                <p>
+                  No commit needed: open your repo on GitHub → click the{' '}
+                  <span className="font-semibold text-white">gear icon</span> beside{' '}
+                  <span className="font-semibold text-white">About</span> (top right) → paste the
+                  token into <span className="font-semibold text-white">Description</span> → click{' '}
+                  <span className="font-semibold text-white">Save changes</span>.
+                </p>
+              ) : proofTab === 'file' ? (
+                <p>
+                  Open your repo on GitHub → click{' '}
+                  <span className="font-semibold text-white">Add file → Create new file</span> →
+                  name it <span className="font-mono text-[#7DD3FC]">.diffguard-verify</span> on
+                  your default branch (usually <span className="font-mono text-white">main</span>) →
+                  paste the token → click{' '}
+                  <span className="font-semibold text-white">Commit changes</span>.
+                </p>
+              ) : (
+                <p>
+                  Open <span className="font-mono text-[#7DD3FC]">README.md</span> on your default
+                  branch → click the <span className="font-semibold text-white">Edit (pencil)</span>{' '}
+                  icon → paste the token anywhere in the file → click{' '}
+                  <span className="font-semibold text-white">Commit changes</span>.
+                </p>
+              )}
+            </div>
+          </div>
+
+          <p className="text-slate-300 leading-relaxed">
+            <span className="font-semibold text-white">4.</span> Return here and click{' '}
+            <span className="font-semibold text-[#6EE7B7]">Confirm ownership</span>. Once verified,
+            you can remove the token from GitHub and optionally load any pull request by number.
+          </p>
+
+          <p className="text-[11px] text-slate-400 border-t border-white/10 pt-2">
+            Not working? Make sure the repo is <span className="text-slate-200 font-medium">public</span>,
+            saved on the <span className="text-slate-200 font-medium">default branch</span> shown
+            above, and wait a few seconds after saving on GitHub before clicking{' '}
+            <span className="text-slate-200 font-medium">Confirm ownership</span>.
+          </p>
+        </div>
+      )}
 
       {/* Verified state */}
       {verifiedRepo ? (

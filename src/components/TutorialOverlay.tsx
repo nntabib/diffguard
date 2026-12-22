@@ -298,17 +298,19 @@ export function TutorialOverlay({
             </div>
           </section>
         ) : (
-          /* Step 3: GitHub Ownership Verification Explanation */
+          /* Step 3: GitHub Ownership Verification Tutorial */
           <section className="rounded-2xl border border-white/10 bg-[#0F141D] p-5 sm:p-6 space-y-5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="card-lift animate-card-reveal animate-stagger-1 rounded-xl border border-white/10 bg-[#090C12] p-4 space-y-2">
                 <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#38BDF8]/15 text-[#38BDF8]">
                   <GitBranch className="h-4 w-4" />
                 </div>
-                <h2 className="text-sm font-semibold text-white">01. Enter your GitHub URL</h2>
+                <h2 className="text-sm font-semibold text-white">01. Enter URL &amp; get token</h2>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Link a public GitHub repository URL like{' '}
-                  <span className="font-mono text-slate-300">github.com/you/project</span>.
+                  Paste your public repo link (e.g.{' '}
+                  <span className="font-mono text-slate-300">github.com/you/project</span>), click{' '}
+                  <span className="font-semibold text-slate-200">Verify owner</span>, then click{' '}
+                  <span className="font-semibold text-slate-200">Copy token</span>.
                 </p>
               </div>
 
@@ -316,10 +318,13 @@ export function TutorialOverlay({
                 <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#FBBF24]/15 text-[#FBBF24]">
                   <KeyRound className="h-4 w-4" />
                 </div>
-                <h2 className="text-sm font-semibold text-white">02. Add the one-time token</h2>
+                <h2 className="text-sm font-semibold text-white">02. Add token on GitHub</h2>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Place the generated token in <span className="font-mono text-slate-300">.diffguard-verify</span>,{' '}
-                  <span className="font-mono text-slate-300">README.md</span>, or the repo description.
+                  Pick <span className="font-semibold text-slate-200">one</span> method: paste it in{' '}
+                  <span className="font-semibold text-slate-200">About → Description</span> (fastest,
+                  no commit), a <span className="font-mono text-slate-300">.diffguard-verify</span>{' '}
+                  file, or <span className="font-mono text-slate-300">README.md</span> on the default
+                  branch.
                 </p>
               </div>
 
@@ -327,9 +332,36 @@ export function TutorialOverlay({
                 <div className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#34D399]/15 text-[#34D399]">
                   <ShieldCheck className="h-4 w-4" />
                 </div>
-                <h2 className="text-sm font-semibold text-white">03. Ownership confirmed</h2>
+                <h2 className="text-sm font-semibold text-white">03. Confirm ownership</h2>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  DiffGuard checks GitHub directly and unlocks importing pull requests only after proving you own the repo.
+                  Return to DiffGuard and click{' '}
+                  <span className="font-semibold text-slate-200">Confirm ownership</span>. Once
+                  verified, you can remove the token and load any pull request by number.
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-[11.5px] animate-card-reveal animate-stagger-3">
+              <div className="rounded-lg border border-white/10 bg-[#0B0F17] p-3 space-y-1">
+                <div className="font-semibold text-white">Fastest: Repo description</div>
+                <p className="text-slate-400 leading-relaxed">
+                  Click the gear icon next to <span className="text-slate-200">About</span> → paste
+                  token in Description → Save changes.
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/10 bg-[#0B0F17] p-3 space-y-1">
+                <div className="font-semibold text-white">Option 2: .diffguard-verify</div>
+                <p className="text-slate-400 leading-relaxed">
+                  Add file → Create new file named{' '}
+                  <span className="font-mono text-slate-200">.diffguard-verify</span> → Commit to{' '}
+                  <span className="font-mono text-slate-200">main</span>.
+                </p>
+              </div>
+              <div className="rounded-lg border border-white/10 bg-[#0B0F17] p-3 space-y-1">
+                <div className="font-semibold text-white">Option 3: README.md</div>
+                <p className="text-slate-400 leading-relaxed">
+                  Edit <span className="font-mono text-slate-200">README.md</span> → paste the token
+                  anywhere → Commit changes.
                 </p>
               </div>
             </div>
@@ -337,7 +369,8 @@ export function TutorialOverlay({
             <div className="animate-card-reveal animate-stagger-4 rounded-xl border border-[#34D399]/25 bg-[#34D399]/[0.06] px-4 py-3 flex items-start gap-2.5 text-xs sm:text-[13px] text-slate-200">
               <CheckCircle2 className="h-4 w-4 text-[#34D399] shrink-0 mt-0.5" />
               <span>
-                After this step, no tutorial code remains in your workspace. You start clean with your own diffs or verified GitHub repository.
+                You can also tap <strong className="text-white">How to verify</strong> anytime next
+                to the GitHub URL box. No tutorial code stays in your workspace after this step.
               </span>
             </div>
           </section>
